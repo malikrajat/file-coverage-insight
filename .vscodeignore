@@ -1,0 +1,24 @@
+# The extension ships as a pre-bundled file, so only a handful of files are needed.
+# Everything is excluded first, then the runtime files are re-included explicitly.
+**/*
+!.vscodeignore
+
+# Extension manifest and localisation
+!package.json
+!package.nls.json
+!package.nls.es.json
+
+# Bundled extension code (esbuild output). Source maps produced by `npm run build:dev`
+# deliberately stay out of the published package.
+!dist/extension.js
+
+# Files rendered on the Marketplace page
+!README.md
+!CHANGELOG.md
+!LICENSE
+
+# Marketplace icon (must be a 128x128 PNG)
+!images/icon.png
+
+# Documentation screenshots referenced by README.md
+!docs/screenshots/*.png

@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "ms-vscode.vscode-typescript-next",
+    "biomejs.biome",
+    "esbenp.prettier-vscode",
+    "orta.vscode-jest"
+  ]
+}

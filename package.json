@@ -1,0 +1,412 @@
+{
+  "name": "file-coverage-insight",
+  "displayName": "File Coverage Insight",
+  "description": "See line, branch, function and statement coverage for the file you open - Jest, Vitest, Karma, c8 and LCOV reports with status bar, hover and gutter highlighting.",
+  "version": "1.1.0",
+  "publisher": "RajatMalik",
+  "icon": "images/icon.png",
+  "author": {
+    "name": "Rajat Malik",
+    "email": "mr.rajatmalik@gmail.com",
+    "url": "https://github.com/malikrajat/file-coverage-insight"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/malikrajat/file-coverage-insight#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/malikrajat/file-coverage-insight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/malikrajat/file-coverage-insight/issues"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Coverage reports are always read and displayed. Running the configured test command is disabled until the workspace is trusted.",
+      "restrictedConfigurations": [
+        "fileCoverage.runTestsCommand",
+        "fileCoverage.enableFileCoverage"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Coverage reports must exist on disk, so the extension is inactive in virtual workspaces that do not expose the coverage folder."
+    }
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "coverage",
+    "code coverage",
+    "test coverage",
+    "coverage report",
+    "coverage viewer",
+    "coverage gutters",
+    "coverage highlighting",
+    "uncovered lines",
+    "line coverage",
+    "branch coverage",
+    "condition coverage",
+    "statement coverage",
+    "function coverage",
+    "coverage threshold",
+    "jest coverage",
+    "vitest coverage",
+    "karma coverage",
+    "angular coverage",
+    "react coverage",
+    "vue coverage",
+    "c8",
+    "nyc",
+    "istanbul",
+    "lcov",
+    "testing",
+    "typescript",
+    "javascript",
+    "tsx",
+    "jsx",
+    "unit tests",
+    "tdd",
+    "code quality",
+    "spa",
+    "component coverage",
+    "monorepo",
+    "status-bar",
+    "gutter decorations",
+    "framework-detection"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fileCoverage.refreshCoverage",
+        "title": "%command.refreshCoverage.title%",
+        "category": "File Coverage",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "fileCoverage.toggleCoverage",
+        "title": "%command.toggleCoverage.title%",
+        "category": "File Coverage",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "fileCoverage.runTests",
+        "title": "%command.runTests.title%",
+        "category": "File Coverage",
+        "icon": "$(play)"
+      },
+      {
+        "command": "fileCoverage.showQuickActions",
+        "title": "%command.showQuickActions.title%",
+        "category": "File Coverage",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "fileCoverage.showFrameworkInfo",
+        "title": "%command.showFrameworkInfo.title%",
+        "category": "File Coverage",
+        "icon": "$(info)"
+      },
+      {
+        "command": "fileCoverage.showTelemetryInfo",
+        "title": "%command.showTelemetryInfo.title%",
+        "category": "File Coverage",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "fileCoverage.showNoCoverageHelp",
+        "title": "%command.showNoCoverageHelp.title%",
+        "category": "File Coverage"
+      },
+      {
+        "command": "fileCoverage.emailErrorLogs",
+        "title": "%command.emailErrorLogs.title%",
+        "category": "File Coverage",
+        "icon": "$(mail)"
+      },
+      {
+        "command": "fileCoverage.showErrorLogs",
+        "title": "%command.showErrorLogs.title%",
+        "category": "File Coverage",
+        "icon": "$(output)"
+      },
+      {
+        "command": "fileCoverage.exportErrorLogs",
+        "title": "%command.exportErrorLogs.title%",
+        "category": "File Coverage",
+        "icon": "$(save-as)"
+      },
+      {
+        "command": "fileCoverage.clearErrorLogs",
+        "title": "%command.clearErrorLogs.title%",
+        "category": "File Coverage",
+        "icon": "$(trash)"
+      }
+    ],
+    "configuration": {
+      "title": "File Coverage",
+      "properties": {
+        "fileCoverage.coverageFiles": {
+          "type": "array",
+          "default": [
+            "coverage/coverage-final.json",
+            "coverage/coverage-summary.json",
+            "coverage/lcov.info",
+            "coverage/v8-final.json"
+          ],
+          "description": "%config.coverageFiles.description%"
+        },
+        "fileCoverage.preferredMetric": {
+          "type": "string",
+          "enum": [
+            "lines",
+            "functions",
+            "branches",
+            "statements"
+          ],
+          "default": "lines",
+          "description": "%config.preferredMetric.description%"
+        },
+        "fileCoverage.thresholds": {
+          "type": "object",
+          "default": {
+            "red": 50,
+            "yellow": 80
+          },
+          "properties": {
+            "red": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "yellow": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "description": "%config.thresholds.description%"
+        },
+        "fileCoverage.refreshOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.refreshOnSave.description%"
+        },
+        "fileCoverage.showInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.showInStatusBar.description%"
+        },
+        "fileCoverage.runTestsCommand": {
+          "type": "string",
+          "default": "",
+          "description": "%config.runTestsCommand.description%",
+          "examples": [
+            "npm test -- --coverage ${file}",
+            "npx jest ${file} --coverage",
+            "npx vitest run ${file} --coverage"
+          ]
+        },
+        "fileCoverage.enableFileCoverage": {
+          "type": "boolean",
+          "default": false,
+          "description": "%config.enableFileCoverage.description%"
+        },
+        "fileCoverage.coverageOnFileOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.coverageOnFileOpen.description%"
+        },
+        "fileCoverage.coverageOnFileChange": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.coverageOnFileChange.description%"
+        },
+        "fileCoverage.excludePatterns": {
+          "type": "array",
+          "default": [
+            "**/*.d.ts",
+            "**/node_modules/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "description": "%config.excludePatterns.description%"
+        },
+        "fileCoverage.disableRealTimeForAngular": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.disableRealTimeForAngular.description%"
+        },
+        "fileCoverage.gutterDecorations": {
+          "type": "boolean",
+          "default": false,
+          "description": "%config.gutterDecorations.description%"
+        },
+        "fileCoverage.autoDetectFramework": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.autoDetectFramework.description%"
+        },
+        "fileCoverage.telemetryEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "%config.telemetryEnabled.description%"
+        },
+        "fileCoverage.logLevel": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warn",
+            "info",
+            "debug"
+          ],
+          "default": "info",
+          "description": "%config.logLevel.description%"
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "fileCoverage.refreshCoverage",
+          "when": "resourceExtname =~ /\\.(ts|js|tsx|jsx)$/",
+          "group": "navigation"
+        },
+        {
+          "command": "fileCoverage.showQuickActions",
+          "when": "resourceExtname =~ /\\.(ts|js|tsx|jsx)$/",
+          "group": "navigation"
+        },
+        {
+          "command": "fileCoverage.emailErrorLogs",
+          "when": "resourceExtname =~ /\\.(ts|js|tsx|jsx)$/",
+          "group": "navigation@3"
+        },
+        {
+          "command": "fileCoverage.showErrorLogs",
+          "when": "resourceExtname =~ /\\.(ts|js|tsx|jsx)$/",
+          "group": "navigation@4"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "fileCoverage.showQuickActions",
+          "when": "resourceExtname =~ /\\.(ts|js|tsx|jsx)$/",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "fileCoverage.refreshCoverage",
+          "when": "resourceExtname =~ /\\.(ts|js|tsx|jsx)$/",
+          "group": "1_modification@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "fileCoverage.refreshCoverage",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorTextFocus && resourceExtname =~ /\\.(ts|js|tsx|jsx)$/"
+      },
+      {
+        "command": "fileCoverage.showQuickActions",
+        "key": "ctrl+alt+shift+c",
+        "mac": "cmd+alt+shift+c"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "compile": "tsc -p ./",
+    "typecheck": "tsc -p ./ --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "build:dev": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch",
+    "pretest": "npm run typecheck && npm run lint",
+    "lint": "biome lint src",
+    "lint:fix": "biome lint --write src",
+    "format": "biome format --write src && prettier --write \"*.md\" \"docs/**/*.md\"",
+    "format:check": "biome format src && prettier --check \"*.md\" \"docs/**/*.md\"",
+    "check": "biome check src",
+    "check:fix": "biome check --write src",
+    "ci:quality": "npm run check && npm run format:check && npm run typecheck",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage --runInBand",
+    "test:ci": "jest --runInBand",
+    "build:verify": "npm run build && node scripts/verify-build.js",
+    "run:dist": "npm run build:dev && code --extensionDevelopmentPath=.",
+    "package": "npm run package:vsix",
+    "package:vsix": "npm run build:verify && vsce package",
+    "package:list": "vsce ls",
+    "publish": "npx vsce publish"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.14",
+    "@types/jest": "^29.5.0",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^3.6.2",
+    "esbuild": "^0.19.12",
+    "jest": "^29.5.0",
+    "prettier": "^3.0.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^4.9.4",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "fast-glob": "^3.2.12",
+    "lcov-parse": "^1.0.0"
+  },
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
+  "sponsor": {
+    "url": "https://github.com/sponsors/malikrajat"
+  },
+  "badges": [
+    {
+      "url": "https://img.shields.io/visual-studio-marketplace/v/RajatMalik.file-coverage-insight",
+      "href": "https://marketplace.visualstudio.com/items?itemName=RajatMalik.file-coverage-insight",
+      "description": "Marketplace version"
+    },
+    {
+      "url": "https://img.shields.io/visual-studio-marketplace/d/RajatMalik.file-coverage-insight",
+      "href": "https://marketplace.visualstudio.com/items?itemName=RajatMalik.file-coverage-insight",
+      "description": "Marketplace installs"
+    },
+    {
+      "url": "https://img.shields.io/visual-studio-marketplace/r/RajatMalik.file-coverage-insight",
+      "href": "https://marketplace.visualstudio.com/items?itemName=RajatMalik.file-coverage-insight",
+      "description": "Marketplace rating"
+    },
+    {
+      "url": "https://img.shields.io/github/license/malikrajat/file-coverage-insight",
+      "href": "https://github.com/malikrajat/file-coverage-insight/blob/main/LICENSE",
+      "description": "License"
+    },
+    {
+      "url": "https://img.shields.io/github/actions/workflow/status/malikrajat/file-coverage-insight/ci.yml?branch=main",
+      "href": "https://github.com/malikrajat/file-coverage-insight/actions/workflows/ci.yml",
+      "description": "Build status"
+    }
+  ]
+}

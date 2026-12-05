@@ -1,0 +1,104 @@
+[
+  {
+    "scriptId": "123",
+    "url": "file:///src/app.component.ts",
+    "functions": [
+      {
+        "functionName": "AppComponent",
+        "ranges": [
+          { "startOffset": 0, "endOffset": 100, "count": 1 }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "ngOnInit",
+        "ranges": [
+          { "startOffset": 150, "endOffset": 200, "count": 1 }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "onClick",
+        "ranges": [
+          { "startOffset": 250, "endOffset": 300, "count": 3 }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "getData",
+        "ranges": [
+          { "startOffset": 350, "endOffset": 400, "count": 2 }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "processData",
+        "ranges": [
+          { "startOffset": 450, "endOffset": 500, "count": 0 }
+        ],
+        "isBlockCoverage": true
+      }
+    ]
+  },
+  {
+    "scriptId": "124",
+    "url": "file:///src/app.service.ts",
+    "functions": [
+      {
+        "functionName": "AppService",
+        "ranges": [
+          { "startOffset": 0, "endOffset": 50, "count": 1 }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "fetchData",
+        "ranges": [
+          { "startOffset": 100, "endOffset": 200, "count": 2 }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "processResponse",
+        "ranges": [
+          { "startOffset": 250, "endOffset": 300, "count": 0 }
+        ],
+        "isBlockCoverage": true
+      }
+    ]
+  },
+  {
+    "scriptId": "125",
+    "url": "file:///src/components/button.tsx",
+    "functions": [
+      {
+        "functionName": "Button",
+        "ranges": [
+          { "startOffset": 0, "endOffset": 100, "count": 5 }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "handleClick",
+        "ranges": [
+          { "startOffset": 150, "endOffset": 200, "count": 3 }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "render",
+        "ranges": [
+          { "startOffset": 250, "endOffset": 350, "count": 5 }
+        ],
+        "isBlockCoverage": true
+      },
+      {
+        "functionName": "componentDidMount",
+        "ranges": [
+          { "startOffset": 400, "endOffset": 450, "count": 0 }
+        ],
+        "isBlockCoverage": true
+      }
+    ]
+  }
+]

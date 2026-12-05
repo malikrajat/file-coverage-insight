@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Error and failure log panel</title>
+    <link rel="stylesheet" href="mock.css">
+</head>
+<body>
+    <div class="app">
+        <div class="titlebar">
+            <div class="app-name">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="#3fa7ff"><path d="M1 3.5 8 1l7 2.5v9L8 15l-7-2.5v-9zm1.2 1v7.1L7.5 13V5.3L2.2 4.5zm6.2.8V13l6.4-2.4V4.5L8.4 5.3z"/></svg>
+                Visual Studio Code
+            </div>
+            <div class="title">File Coverage - Error Logs</div>
+            <div class="window-controls"><span>—</span><span>▢</span><span class="close">✕</span></div>
+        </div>
+
+        <div class="workbench">
+            <div class="activitybar">
+                <div class="activity active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h7v7h-7v-7z"/></svg></div>
+                <div class="activity"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 1.5a5.5 5.5 0 1 0 3.4 9.8l3.1 3.1 1.1-1.1-3.1-3.1A5.5 5.5 0 0 0 7 1.5zm0 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg></div>
+                <div class="activity"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm14.5 0h3v3h-3v-3z"/></svg></div>
+                <div class="spacer"></div>
+                <div class="activity"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3v2l-2.4.6a7.1 7.1 0 0 1-.7 1.7l1.4 2-1.4 1.4-2-1.4a7.1 7.1 0 0 1-1.7.7L13 21h-2l-.6-2.4a7.1 7.1 0 0 1-1.7-.7l-2 1.4-1.4-1.4 1.4-2a7.1 7.1 0 0 1-.7-1.7L3 13v-2l2.4-.6a7.1 7.1 0 0 1 .7-1.7l-1.4-2L6.1 5.3l2 1.4a7.1 7.1 0 0 1 1.7-.7L10 3h4l.6 2.4a7.1 7.1 0 0 1 1.7.7l2-1.4 1.4 1.4-1.4 2a7.1 7.1 0 0 1 .7 1.7L21 11z"/></svg></div>
+            </div>
+
+            <div class="sidebar">
+                <div class="sidebar-title">Explorer</div>
+                <div class="sidebar-section-title">▾ FILE-COVERAGE-INSIGHT</div>
+                <div class="tree">
+                    <div class="tree-row"><span class="chev">▾</span><span class="folder">▣</span> src</div>
+                    <div class="tree-row tree-indent-1"><span class="chev">▾</span><span class="folder">▣</span> core</div>
+                    <div class="tree-row tree-indent-2"><span class="ts">TS</span> CoverageManager.ts</div>
+                    <div class="tree-row tree-indent-1"><span class="chev">▾</span><span class="folder">▣</span> services</div>
+                    <div class="tree-row tree-indent-2"><span class="ts">TS</span> ErrorLogService.ts</div>
+                    <div class="tree-row tree-indent-2"><span class="ts">TS</span> LoggingService.ts</div>
+                    <div class="tree-row tree-indent-1"><span class="chev">▸</span><span class="folder">▣</span> test</div>
+                    <div class="tree-row"><span class="json">JSON</span> package.json</div>
+                </div>
+                <div class="sidebar-section-title" style="margin-top: 12px;">▾ ERROR LOGS</div>
+                <div class="tree">
+                    <div class="tree-row tree-indent-1" style="color:#f14c4c;">● Parse error</div>
+                    <div class="tree-row tree-indent-1" style="color:#cca700;">● Coverage failed</div>
+                    <div class="tree-row tree-indent-1" style="color:#f14c4c;">● Email client</div>
+                    <div class="tree-row tree-indent-1" style="color:#cca700;">● Execution failed</div>
+                </div>
+            </div>
+
+            <div class="editor-area">
+                <div class="tabs">
+                    <div class="tab"><span class="dot" style="background:#519aba;"></span>CoverageManager.ts</div>
+                    <div class="tab active"><span class="dot" style="background:#f14c4c;"></span>File Coverage - Error Logs</div>
+                    <div class="editor-actions">
+                        <div class="icon-button" title="Split editor"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h12v12H2V2zm1 1v10h4V3H3zm5 0v10h5V3H8z"/></svg></div>
+                        <div class="icon-button" title="More actions"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 7h2v2H3V7zm4 0h2v2H7V7zm4 0h2v2h-2V7z"/></svg></div>
+                    </div>
+                </div>
+
+                <div class="editor" style="background:#1e1e1e;">
+                    <div class="webview" style="width:100%;max-height:none;height:100%;overflow:hidden;background:#1e1e1e;">
+                        <div class="webview-header">
+                            <div>
+                                <h1>Error &amp; failure logs</h1>
+                                <p class="subtitle">Only errors and failure cases are recorded. Info/debug output stays in the output channel.</p>
+                            </div>
+                            <div class="actions">
+                                <button class="btn primary" style="position:relative;">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12v10H2V3zm1 1v.6l5 3 5-3V4H3zm10 2.4-5 3-5-3V12h10V6.4z"/></svg>
+                                    Email Logs
+                                    <span class="callout" style="position:absolute;right:-8px;top:-8px;">1</span>
+                                </button>
+                                <button class="btn secondary" style="position:relative;">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1h8l2 2v3h-1V3.5L10.5 2H4v3H3V1zm1 6h8v8H4V7zm1 1v6h6V8H5zm1 1h4v1H6V9zm0 2h4v1H6v-1z"/></svg>
+                                    Export Logs
+                                    <span class="callout" style="position:absolute;right:-8px;top:-8px;">2</span>
+                                </button>
+                                <button class="btn secondary" style="position:relative;">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M6 2h4l1 1h3v1H2V3h3l1-1zM3 5h10l-1 9H4L3 5zm3 2v5h1V7H6zm3 0v5h1V7H9z"/></svg>
+                                    Clear Logs
+                                    <span class="callout" style="position:absolute;right:-8px;top:-8px;">3</span>
+                                </button>
+                                <button class="btn secondary">Refresh</button>
+                                <button class="btn secondary">Output Channel</button>
+                            </div>
+                        </div>
+
+                        <div class="summary">
+                            <div class="summary-card"><span>Recorded entries</span><strong>4</strong></div>
+                            <div class="summary-card"><span>Latest entry</span><strong>07/11/2026, 14:32:05</strong></div>
+                            <div class="summary-card"><span>Scope</span><strong>Errors + failures</strong></div>
+                        </div>
+
+                        <div class="log-list">
+                            <div class="log-entry failure">
+                                <div class="log-head">
+                                    <span class="badge">FAILURE</span>
+                                    <span class="log-index">#4</span>
+                                    <span class="log-time">07/11/2026, 14:32:05</span>
+                                </div>
+                                <div class="log-message">Coverage execution failed for src/services/RealTimeCoverageExecutor.ts</div>
+                                <div class="log-details">Error: No suitable coverage command available for RealTimeCoverageExecutor.ts (detected: Unknown).
+Please configure a custom test command in settings: "fileCoverage.runTestsCommand": "your-test-command ${file}"</div>
+                            </div>
+
+                            <div class="log-entry">
+                                <div class="log-head">
+                                    <span class="badge">ERROR</span>
+                                    <span class="log-index">#3</span>
+                                    <span class="log-time">07/11/2026, 14:31:48</span>
+                                </div>
+                                <div class="log-message">Failed to open the default email client</div>
+                                <div class="log-details">Error: VS Code could not open the default email client
+    at ErrorLogService.emailErrorLogs (src/services/ErrorLogService.ts:110:19)</div>
+                            </div>
+
+                            <div class="log-entry failure">
+                                <div class="log-head">
+                                    <span class="badge">FAILURE</span>
+                                    <span class="log-index">#2</span>
+                                    <span class="log-time">07/11/2026, 14:30:12</span>
+                                </div>
+                                <div class="log-message">Coverage failed for CoverageManager.ts: Some tests failed (4120ms)</div>
+                                <div class="log-details">Data: { "file": "src/core/CoverageManager.ts", "testsPassed": false, "durationMs": 4120 }</div>
+                            </div>
+
+                            <div class="log-entry">
+                                <div class="log-head">
+                                    <span class="badge">ERROR</span>
+                                    <span class="log-index">#1</span>
+                                    <span class="log-time">07/11/2026, 14:29:57</span>
+                                </div>
+                                <div class="log-message">Failed to parse coverage file: coverage/coverage-summary.json</div>
+                                <div class="log-details">SyntaxError: Unexpected token } in JSON at position 2418
+    at JSON.parse (&lt;anonymous&gt;)
+    at CoverageParser.parseCoverageSummaryJson (src/parsers/CoverageParser.ts:386:24)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="statusbar">
+            <div class="left"><span class="item">⑂ main*</span><span class="item">⊘ 0</span><span class="item">△ 0</span></div>
+            <div class="right"><span class="item">4 error log entries</span><span class="item">UTF-8</span><span class="item">🔔</span></div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <div class="item"><span class="num">1</span><span><strong>Email Logs</strong> — opens your mail app with the logs pre-filled.</span></div>
+        <div class="item"><span class="num">2</span><span><strong>Export Logs</strong> — save the full report as a .log file.</span></div>
+        <div class="item"><span class="num">3</span><span><strong>Clear Logs</strong> — remove the captured errors and output channel.</span></div>
+        <div class="spacer"></div>
+        <div class="hint">Open this panel with the output button or <strong>File Coverage: Show Error Logs</strong>.</div>
+    </div>
+</body>
+</html>

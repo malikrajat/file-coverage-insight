@@ -1,0 +1,72 @@
+MIT License
+
+Copyright (c) 2024-2026 File Coverage Insight Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Third-Party Licenses
+
+This project includes or depends on the following third-party software:
+
+### Dependencies
+- **fast-glob** (MIT License) - Fast and efficient glob library, used for coverage file discovery
+
+### Development Dependencies
+- **TypeScript** (Apache-2.0 License) - TypeScript language and compiler
+- **Jest** (MIT License) - JavaScript testing framework
+- **ts-jest** (MIT License) - TypeScript transform for Jest
+- **ESLint** (MIT License) - JavaScript and TypeScript linting utility
+- **esbuild** (MIT License) - Fast JavaScript bundler and minifier
+- **Prettier** (MIT License) - Code formatter
+- **@vscode/vsce** (MIT License) - VS Code extension packaging and publishing tool
+
+### VS Code Extension API
+This extension is built using the Visual Studio Code Extension API, which is subject to the Microsoft Software License Terms.
+
+---
+
+## Attribution
+
+File Coverage Insight is an independent project and is not affiliated with or endorsed by:
+- Microsoft Corporation (Visual Studio Code)
+- Facebook, Inc. (Jest, React)
+- Google LLC (Angular)
+- Evan You (Vue.js, Vitest)
+- Any testing framework or tool mentioned in this software
+
+All trademarks and registered trademarks are the property of their respective owners.
+
+---
+
+## Privacy Notice
+
+This software processes all coverage data locally on your machine and contains no network
+code:
+
+- No personal data, source code, file names or coverage values are collected or transmitted.
+- Anonymous usage counters (activation count, parse-error count, detected framework names)
+  are recorded **only** when the user explicitly enables `fileCoverage.telemetryEnabled`.
+  They are stored in VS Code's local extension storage, are never sent anywhere, and can be
+  cleared at any time from the *File Coverage: Show Telemetry Information* command.
+- Reading coverage reports does not require workspace trust. Executing a test command does,
+  and is blocked until the workspace is trusted.
+
+For more information, see our Privacy Policy in the README.md file.

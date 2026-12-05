@@ -1,0 +1,20 @@
+# Normalise all text files to LF in the repository so that checkouts on Windows,
+# macOS and Linux behave identically (this is what makes `format:check` and the
+# CI workflows reproducible).
+* text=auto eol=lf
+
+# Windows-only scripts must keep CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary artefacts
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.vsix binary
+
+# Keep the generated bundle out of language statistics
+dist/extension.js linguist-generated=true

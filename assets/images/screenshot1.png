@@ -1,0 +1,21 @@
+# 📸 Screenshot 1: Status Bar Coverage Display
+# 
+# This screenshot should demonstrate:
+# ✅ Status bar showing: "✅ 87% (Jest)" with green checkmark
+# ✅ Active TypeScript/JavaScript file in editor
+# ✅ Framework detection (Jest/Vitest/Karma) in parentheses
+# ✅ Color-coded icon based on coverage threshold
+# ✅ Professional VS Code dark theme
+# ✅ Real project context (not dummy code)
+# 
+# Recommended tools for creating screenshot:
+# - Use VS Code with a real project
+# - Generate actual coverage data
+# - Capture at 1920x1080 or higher resolution
+# - Show multiple files in explorer for context
+# - Include terminal showing test command output
+#
+# 🎯 This image showcases the main value proposition of the extension
+
+# Placeholder - replace with actual screenshot
+# Size: Recommended 1200x800px minimum for marketplace visibility

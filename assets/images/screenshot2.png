@@ -1,0 +1,23 @@
+# 📸 Screenshot 2: Detailed Coverage Tooltip
+#
+# This screenshot should demonstrate:
+# ✅ Hover tooltip showing detailed coverage breakdown:
+#    - "Coverage for Button.tsx"
+#    - "Lines: 22/25 (88%)"
+#    - "Functions: 5/5 (100%)" 
+#    - "Branches: 6/8 (75%)"
+#    - "Statements: 27/30 (90%)"
+#    - "Framework: Jest"
+#    - "Project: React"
+#    - "Detection Confidence: 95%"
+#    - "Thresholds: Red < 50% < Yellow < 80% ≤ Green"
+# ✅ Mouse cursor hovering over status bar item
+# ✅ Rich tooltip with proper formatting
+# ✅ Framework and project type information
+# ✅ Threshold configuration display
+# ✅ Professional appearance with proper contrast
+#
+# 🎯 This image shows the detailed information users get on hover
+
+# Placeholder - replace with actual screenshot  
+# Size: Recommended 800x600px minimum, focus on tooltip area

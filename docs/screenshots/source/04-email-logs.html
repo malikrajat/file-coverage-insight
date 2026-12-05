@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email error logs</title>
+    <link rel="stylesheet" href="mock.css">
+</head>
+<body>
+    <div class="app">
+        <div class="titlebar">
+            <div class="app-name">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="#3fa7ff"><path d="M1 3.5 8 1l7 2.5v9L8 15l-7-2.5v-9zm1.2 1v7.1L7.5 13V5.3L2.2 4.5zm6.2.8V13l6.4-2.4V4.5L8.4 5.3z"/></svg>
+                Visual Studio Code
+            </div>
+            <div class="title">Email Error Logs — File Coverage</div>
+            <div class="window-controls"><span>—</span><span>▢</span><span class="close">✕</span></div>
+        </div>
+
+        <div class="workbench">
+            <div class="activitybar">
+                <div class="activity active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h7v7h-7v-7z"/></svg></div>
+                <div class="activity"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 1.5a5.5 5.5 0 1 0 3.4 9.8l3.1 3.1 1.1-1.1-3.1-3.1A5.5 5.5 0 0 0 7 1.5zm0 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg></div>
+                <div class="activity"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm14.5 0h3v3h-3v-3z"/></svg></div>
+                <div class="spacer"></div>
+                <div class="activity"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3v2l-2.4.6a7.1 7.1 0 0 1-.7 1.7l1.4 2-1.4 1.4-2-1.4a7.1 7.1 0 0 1-1.7.7L13 21h-2l-.6-2.4a7.1 7.1 0 0 1-1.7-.7l-2 1.4-1.4-1.4 1.4-2a7.1 7.1 0 0 1-.7-1.7L3 13v-2l2.4-.6a7.1 7.1 0 0 1 .7-1.7l-1.4-2L6.1 5.3l2 1.4a7.1 7.1 0 0 1 1.7-.7L10 3h4l.6 2.4a7.1 7.1 0 0 1 1.7.7l2-1.4 1.4 1.4-1.4 2a7.1 7.1 0 0 1 .7 1.7L21 11z"/></svg></div>
+            </div>
+            <div class="sidebar">
+                <div class="sidebar-title">Explorer</div>
+                <div class="sidebar-section-title">▾ FILE-COVERAGE-INSIGHT</div>
+                <div class="tree">
+                    <div class="tree-row"><span class="chev">▾</span><span class="folder">▣</span> src</div>
+                    <div class="tree-row tree-indent-1"><span class="ts">TS</span> extension.ts</div>
+                    <div class="tree-row tree-indent-1"><span class="chev">▾</span><span class="folder">▣</span> services</div>
+                    <div class="tree-row tree-indent-2"><span class="ts">TS</span> ErrorLogService.ts</div>
+                    <div class="tree-row tree-indent-2"><span class="ts">TS</span> LoggingService.ts</div>
+                </div>
+            </div>
+            <div class="editor-area">
+                <div class="tabs">
+                    <div class="tab active"><span class="dot" style="background:#f14c4c;"></span>File Coverage - Error Logs</div>
+                </div>
+                <div class="editor" style="padding:26px 30px;">
+                    <div style="width:100%;height:100%;border:1px solid #333;border-radius:6px;padding:20px;background:#1b1b1b;color:#777;">
+                        <div style="font-size:22px;color:#bbb;margin-bottom:10px;">Error &amp; failure logs</div>
+                        <div style="font-size:12px;line-height:1.6;">Only errors and failure cases are recorded. Info/debug output stays in the output channel.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay">
+            <div class="mail-window">
+                <div class="mail-header">
+                    <span>New Message</span>
+                    <div class="mail-actions"><span>—</span><span>▢</span><span>✕</span></div>
+                </div>
+                <div class="mail-body">
+                    <div class="mail-field"><span class="label">To</span><span class="value">mr.rajatmalik@gmail.com</span></div>
+                    <div class="mail-field"><span class="label">From</span><span class="value">you@example.com</span></div>
+                    <div class="mail-subject">File Coverage Insight error logs (4 entries)</div>
+                    <div class="mail-content">File Coverage Insight - Error Log Report
+Generated: 2026-11-07T14:32:10.482Z
+Extension version: 1.1.0
+VS Code version: 1.95.3
+Platform: win32 x64
+Workspace: D:\project\libs\vs code extension\file-coverage-insight
+Recorded entries: 4
+
+--- [4] 2026-11-07T14:32:05.114Z FAILURE ---
+Coverage execution failed for src/services/RealTimeCoverageExecutor.ts
+Error: No suitable coverage command available for RealTimeCoverageExecutor.ts
+(detected: Unknown). Configure fileCoverage.runTestsCommand.
+
+--- [3] 2026-11-07T14:31:48.220Z ERROR ---
+Failed to open the default email client
+Error: VS Code could not open the default email client
+    at ErrorLogService.emailErrorLogs (src/services/ErrorLogService.ts:110:19)
+
+--- [2] 2026-11-07T14:30:12.905Z FAILURE ---
+Coverage failed for CoverageManager.ts: Some tests failed (4120ms)
+
+--- [1] 2026-11-07T14:29:57.331Z ERROR ---
+Failed to parse coverage file: coverage/coverage-summary.json
+SyntaxError: Unexpected token } in JSON at position 2418
+
+--
+Sent from the File Coverage Insight VS Code extension.</div>
+                </div>
+                <div class="mail-footer">
+                    <div class="send-btn" style="box-shadow: 0 0 0 3px #ff8c00;">Send</div>
+                    <span class="mail-note">The error log report is already in the message body.</span>
+                </div>
+            </div>
+
+            <div class="annotation" style="right: 72px; bottom: 118px;">
+                <span class="num">1</span>
+                <span class="text">Review and click Send</span>
+            </div>
+        </div>
+
+        <div class="statusbar">
+            <div class="left"><span class="item">⑂ main*</span><span class="item">⊘ 0</span><span class="item">△ 0</span></div>
+            <div class="right"><span class="item">File Coverage: Email Error Logs</span><span class="item">🔔</span></div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <div class="item"><span class="num">1</span><span><strong>Email Logs</strong> opens your default mail app with the report addressed to <strong>mr.rajatmalik@gmail.com</strong>.</span></div>
+        <div class="spacer"></div>
+        <div class="hint">No server is used — the message is created locally in your own mail client.</div>
+    </div>
+</body>
+</html>

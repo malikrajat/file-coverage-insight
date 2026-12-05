@@ -1,0 +1,37 @@
+# 🎨 Extension Icon (128x128px PNG)
+#
+# 📋 Requirements for VS Code Marketplace:
+# ✅ Size: Exactly 128x128 pixels
+# ✅ Format: PNG with transparency support
+# ✅ High contrast for both light and dark themes
+# ✅ Professional appearance
+# ✅ Recognizable at small sizes (16x16, 24x24)
+#
+# 🎯 Design Concept (based on icon.svg):
+# - Blue circular background (#007ACC - VS Code blue)
+# - White code file representation
+# - Green coverage badge with percentage (85%)
+# - Checkmark or shield icon for coverage
+# - Clean, modern design
+#
+# 🛠️ Creation Methods:
+# 1. Convert SVG: `convert images/icon.svg -resize 128x128 assets/icon.png`
+# 2. Online tools: convertio.co, cloudconvert.com, canva.com
+# 3. Design tools: Figma, Sketch, Photoshop, GIMP
+# 4. Icon generators: favicon.io, iconifier.net
+#
+# 💡 Design Tips:
+# - Use VS Code's color palette for consistency
+# - Ensure visibility on both light/dark backgrounds  
+# - Test at multiple sizes (128px, 64px, 32px, 16px)
+# - Consider using a shield or graph icon for coverage theme
+# - Keep it simple - complex details don't scale well
+#
+# 🚀 This icon will appear in:
+# - VS Code Extensions marketplace
+# - Extensions panel in VS Code
+# - Status bar and command palette
+# - Extension details page
+
+# Placeholder - replace with actual 128x128px PNG icon
+# The extension will use VS Code's default icon until replaced
